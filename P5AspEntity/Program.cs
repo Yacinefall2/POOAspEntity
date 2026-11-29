@@ -22,6 +22,12 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
+// Appliquer la migration livrée au premier démarrage.
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<PizzaDb>().Database.Migrate();
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -45,7 +51,8 @@ app.MapPost("/pizza", async (PizzaDb db, Pizza pizza) =>
 });
 
 // Lire une pizza
-app.MapGet("/pizza/{id}", async (PizzaDb db, int id) => await db.Pizzas.FindAsync(id));
+app.MapGet("/pizza/{id}", async (PizzaDb db, int id) =>
+    await db.Pizzas.FindAsync(id) is Pizza pizza ? Results.Ok(pizza) : Results.NotFound());
 
 // Modifier une pizza
 app.MapPut("/pizza/{id}", async (PizzaDb db, Pizza updatepizza, int id) =>

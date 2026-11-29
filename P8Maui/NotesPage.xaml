@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:P8Maui"
+             x:Class="P8Maui.NotesPage" x:DataType="local:NotesViewModel" Title="Notes">
+    <VerticalStackLayout Padding="30" Spacing="15">
+        <Label Text="Notes" Style="{StaticResource ExerciseHeading}" />
+        <Editor Text="{Binding Text}" Placeholder="Saisissez une note"
+                HeightRequest="{OnPlatform 100, Android=300, iOS=300}" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+            <Button Text="Enregistrer" Command="{Binding SaveCommand}" />
+            <Button Grid.Column="1" Text="Effacer" Command="{Binding DeleteCommand}" />
+        </Grid>
+        <Label Text="{Binding Status}" />
+        <Button Text="Changer la couleur du titre" Clicked="OnChangeColor" />
+    </VerticalStackLayout>
+</ContentPage>

@@ -9,7 +9,7 @@ public partial class MainPage : ContentPage
 
     string? translatedNumber;
 
-    private void OnTranslate(object sender, EventArgs e)
+    private void OnTranslate(object? sender, EventArgs e)
     {
         string enteredNumber = PhoneNumberText.Text;
         translatedNumber = PhonewordTranslator.ToNumber(enteredNumber);
@@ -26,7 +26,7 @@ public partial class MainPage : ContentPage
         }
     }
 
-    async void OnCall(object sender, System.EventArgs e)
+    async void OnCall(object? sender, System.EventArgs e)
     {
         if (await this.DisplayAlertAsync(
             "Dial a Number",

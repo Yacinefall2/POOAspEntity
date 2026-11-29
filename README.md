@@ -1,28 +1,44 @@
 # POOAspEntity – Yacine Fall
 
-TP .NET Entity Framework Core et ASP.NET Core / .NET MAUI – ESP / UCAD, GLSI 2026-2027 (E. H. Ousmane Diallo).
+Solution du TP ASP.NET Core / Entity Framework Core et .NET MAUI.
 
-## P5AspEntity – ASP.NET Core, Entity Framework Core et base de données
+## P5AspEntity
 
-API minimale **PizzaStore** (module Microsoft Learn « Utiliser une base de données avec une API minimale, Entity Framework Core et ASP.NET Core ») :
+API minimale PizzaStore du module [Microsoft Learn](https://learn.microsoft.com/fr-fr/training/modules/build-web-api-minimal-database/). Modèle Pizza, contexte EF Core, base SQLite persistante et opérations CRUD. La migration InitialCreate est livrée et appliquée au démarrage.
 
-- modèle `Pizza` et contexte `PizzaDb` (Entity Framework Core) ;
-- base **SQLite** persistante (`Pizzas.db`) ;
-- routes CRUD : `GET /pizzas`, `GET /pizza/{id}`, `POST /pizza`, `PUT /pizza/{id}`, `DELETE /pizza/{id}` ;
-- documentation et tests avec **Swagger**.
+Prérequis : SDK .NET 8 (ou plus récent).
 
-```
-cd P5AspEntity
-dotnet tool install --global dotnet-ef --version 8.0.*
-dotnet ef migrations add InitialCreate
-dotnet ef database update
-dotnet run
+```powershell
+dotnet run --project P5AspEntity
 ```
 
-Puis ouvrir `http://localhost:5100/swagger`.
+Swagger : http://localhost:5100/swagger en mode développement. Routes : GET /pizzas, GET /pizza/{id}, POST /pizza, PUT /pizza/{id}, DELETE /pizza/{id}.
 
-## P8Maui – Application mobile .NET MAUI
+Pour utiliser les outils EF : `dotnet tool restore`, puis `dotnet ef database update --project P5AspEntity`.
 
-Application **Phoneword** (module Microsoft Learn « Créer une application multiplateforme avec .NET MAUI ») : saisie d'un numéro en lettres, conversion en chiffres (`PhonewordTranslator`) et appel via `PhoneDialer`.
+## P8Maui
 
-Fichiers à placer dans un projet créé avec `dotnet new maui -n P8Maui` : `MainPage.xaml`, `MainPage.xaml.cs`, `PhonewordTranslator.cs`.
+Projet .NET MAUI complet, avec les points du [parcours Microsoft Learn](https://learn.microsoft.com/fr-fr/training/paths/build-apps-with-dotnet-maui/) :
+
+- Phoneword : conversion d’un numéro en lettres et utilisation de PhoneDialer ;
+- Notes : interface XAML, Editor adapté à la plateforme, sauvegarde locale, liaisons et commandes d’un ViewModel ;
+- Pourboire : Grid, StackLayout et liaison entre Slider et Label ;
+- styles partagés dans App.xaml et ressource dynamique de couleur ;
+- navigation Shell par menu et onglets ;
+- Contacts : stockage SQLite et accès asynchrones.
+
+Prérequis : SDK .NET 10 et charge de travail MAUI correspondant à la plateforme.
+
+Sur Windows :
+
+```powershell
+dotnet workload install maui-windows
+dotnet build P8Maui/P8Maui.csproj -p:TargetFrameworks=net10.0-windows10.0.19041.0
+dotnet run --project P8Maui/P8Maui.csproj -p:TargetFrameworks=net10.0-windows10.0.19041.0 -f net10.0-windows10.0.19041.0
+```
+
+Pour Android, installer la charge `maui-android`, puis choisir `net10.0-android` et un appareil ou émulateur. iOS et Mac Catalyst nécessitent un Mac et les outils Apple.
+
+## Vérification
+
+Compilation de P5AspEntity et de P8Maui pour Windows effectuée. L’exécution locale de l’API est bloquée par la stratégie de contrôle d’applications Windows de cet ordinateur. Les autres plateformes n’ont pas été exécutées ici.

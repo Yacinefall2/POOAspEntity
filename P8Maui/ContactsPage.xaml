@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:P8Maui"
+             x:Class="P8Maui.ContactsPage" Title="Contacts SQLite">
+    <Grid Padding="30" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="15">
+        <Label Text="Contacts SQLite" Style="{StaticResource ExerciseHeading}" />
+        <Entry x:Name="NameInput" Grid.Row="1" Placeholder="Nom" />
+        <HorizontalStackLayout Grid.Row="2" Spacing="15">
+            <Button x:Name="AddButton" Text="Ajouter" Clicked="OnAdd" />
+            <Button Text="Actualiser" Clicked="OnRefresh" />
+        </HorizontalStackLayout>
+        <Label x:Name="StatusLabel" Grid.Row="3" />
+        <CollectionView x:Name="PeopleList" Grid.Row="4">
+            <CollectionView.EmptyView><Label Text="Aucun contact enregistré." /></CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Person">
+                    <Label Text="{Binding Name}" Padding="10" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
